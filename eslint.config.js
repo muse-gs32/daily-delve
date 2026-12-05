@@ -78,4 +78,15 @@ export default defineConfig([
     plugins: { js },
     extends: ['js/recommended'],
   },
+  {
+    // The unit test lives at src/ (outside every tsconfig) because Node's
+    // type stripping needs `.ts` extension imports, which tsc --build
+    // rejects. Typed linting therefore has no type information for it,
+    // so the type-aware rule must stay off here. (Must come last: the
+    // generic block above re-enables the rule.)
+    files: ['src/dungeon.test.ts'],
+    rules: {
+      '@typescript-eslint/no-floating-promises': 'off',
+    },
+  },
 ]);
